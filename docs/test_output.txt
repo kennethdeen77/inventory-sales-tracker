@@ -1,0 +1,73 @@
+Prototype verification
+Command: python -m src.prototype
+STARTING INVENTORY
+PEN-001 | Blue Pen | Stationery | $1.50 | Qty: 20 | Low: 5 | Active
+NOTE-001 | Notebook | Stationery | $3.00 | Qty: 10 | Low: 3 | Active
+WATER-001 | Water Bottle | Drinks | $1.25 | Qty: 12 | Low: 4 | Active
+
+Restock PEN-001: added 5; quantity now 25.
+Sale PEN-001: 4 x $1.50 = $6.00
+Quantity remaining: 21
+PEN-001 | Blue Pen | Stationery | $1.50 | Qty: 21 | Low: 5 | Active
+
+Automated verification
+Command: python -m unittest discover -s tests -v
+test_failed_reload_keeps_current_inventory (test_cli.MenuTests.test_failed_reload_keeps_current_inventory) ... ok
+test_invalid_menu_input_keeps_store_empty (test_cli.MenuTests.test_invalid_menu_input_keeps_store_empty) ... ok
+test_menu_workflow_and_restart (test_cli.MenuTests.test_menu_workflow_and_restart) ... ok
+test_01_add_and_find_normalized_sku (test_tracker.TrackerTests.test_01_add_and_find_normalized_sku)
+Spaces and lowercase normalize; the price displays with two decimals. ... ok
+test_02_duplicate_sku_is_rejected (test_tracker.TrackerTests.test_02_duplicate_sku_is_rejected)
+A differently cased duplicate must leave every existing record unchanged. ... ok
+test_03_blank_product_fields_are_rejected (test_tracker.TrackerTests.test_03_blank_product_fields_are_rejected)
+Blank SKU, name, and category are invalid, including whitespace only. ... ok
+test_04_prices_must_be_positive_and_finite (test_tracker.TrackerTests.test_04_prices_must_be_positive_and_finite)
+Zero, negatives, NaN, infinity, and malformed prices cannot be added. ... ok
+test_05_initial_stock_and_threshold_require_nonnegative_integers (test_tracker.TrackerTests.test_05_initial_stock_and_threshold_require_nonnegative_integers)
+Product quantities and thresholds reject negatives, fractions, and text. ... ok
+test_06_valid_restock_adds_stock_and_history (test_tracker.TrackerTests.test_06_valid_restock_adds_stock_and_history)
+Restocking four notebooks changes 10 to 14 and records one restock. ... ok
+test_07_valid_sale_has_correct_receipt_and_stock (test_tracker.TrackerTests.test_07_valid_sale_has_correct_receipt_and_stock)
+Three notebooks at $2.50 give $7.50 and leave seven notebooks. ... ok
+test_08_oversell_changes_neither_stock_nor_history (test_tracker.TrackerTests.test_08_oversell_changes_neither_stock_nor_history)
+An attempted sale of eleven from ten stock is rejected atomically. ... ok
+test_09_invalid_transaction_quantities_change_nothing (test_tracker.TrackerTests.test_09_invalid_transaction_quantities_change_nothing)
+Zero, negative, fractional, boolean, and text transaction quantities fail. ... ok
+test_10_selling_exactly_available_stock_reaches_zero (test_tracker.TrackerTests.test_10_selling_exactly_available_stock_reaches_zero)
+Selling all ten is allowed and records $25.00 without negative stock. ... ok
+test_11_update_keeps_original_sale_information (test_tracker.TrackerTests.test_11_update_keeps_original_sale_information)
+Changing a product must not rewrite its old sale price or category. ... ok
+test_12_invalid_update_is_atomic (test_tracker.TrackerTests.test_12_invalid_update_is_atomic)
+A bad last field must not partially apply earlier valid changes. ... ok
+test_13_deactivation_keeps_history_and_blocks_transactions (test_tracker.TrackerTests.test_13_deactivation_keeps_history_and_blocks_transactions)
+Deactivation preserves the record and its sales, and prevents new changes. ... ok
+test_14_partial_search_is_case_insensitive (test_tracker.TrackerTests.test_14_partial_search_is_case_insensitive)
+A trimmed partial query finds names regardless of letter case. ... ok
+test_15_low_stock_includes_threshold_but_excludes_inactive (test_tracker.TrackerTests.test_15_low_stock_includes_threshold_but_excludes_inactive)
+Stock at the threshold is low; stock above it or inactive stock is not. ... ok
+test_16_reports_total_five_products_and_three_sales (test_tracker.TrackerTests.test_16_reports_total_five_products_and_three_sales)
+Three known sales give six units and $11.75; restocks add no revenue. ... ok
+test_17_best_seller_tie_uses_ascending_sku (test_tracker.TrackerTests.test_17_best_seller_tie_uses_ascending_sku)
+Equal units use ascending SKU, not price, insertion order, or revenue. ... ok
+test_18_sale_and_restock_use_shared_transaction_interface (test_tracker.TrackerTests.test_18_sale_and_restock_use_shared_transaction_interface)
+The same describe call displays the distinct sale and restock behavior. ... ok
+test_19_recursive_units_match_report_and_empty_input (test_tracker.TrackerTests.test_19_recursive_units_match_report_and_empty_input)
+A recursive total returns zero when empty and six for quantities 2, 1, 3. ... ok
+test_20_save_and_reload_preserve_complete_state (test_tracker.TrackerTests.test_20_save_and_reload_preserve_complete_state)
+Reload keeps product fields, inactive status, transaction rows, and totals. ... ok
+test_21_missing_file_starts_empty (test_tracker.TrackerTests.test_21_missing_file_starts_empty)
+A missing data file safely returns an empty store. ... ok
+test_22_malformed_json_does_not_replace_current_store (test_tracker.TrackerTests.test_22_malformed_json_does_not_replace_current_store)
+A load error leaves the previously valid in-memory store available. ... ok
+test_23_invalid_data_rows_are_rejected_before_replacement (test_tracker.TrackerTests.test_23_invalid_data_rows_are_rejected_before_replacement)
+Bad rows, duplicates, and inconsistent receipts cannot replace valid memory. ... ok
+test_24_history_reports_are_chronological (test_tracker.TrackerTests.test_24_history_reports_are_chronological)
+Reports sort timestamps; the sales report omits restocks. ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.326s
+
+OK
+
+Exit code: 0
+Verification performed in the assistant workspace, not a published repository clone.

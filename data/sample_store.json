@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "products": [
+    {
+      "sku": "PEN-001",
+      "name": "Blue Pen",
+      "category": "Stationery",
+      "unit_price": 1.5,
+      "quantity": 21,
+      "low_stock_threshold": 5,
+      "active": true
+    },
+    {
+      "sku": "NOTE-001",
+      "name": "Notebook",
+      "category": "Stationery",
+      "unit_price": 3.0,
+      "quantity": 8,
+      "low_stock_threshold": 3,
+      "active": true
+    },
+    {
+      "sku": "WATER-001",
+      "name": "Water Bottle",
+      "category": "Drinks",
+      "unit_price": 1.25,
+      "quantity": 8,
+      "low_stock_threshold": 4,
+      "active": true
+    },
+    {
+      "sku": "BAR-001",
+      "name": "Granola Bar",
+      "category": "Snacks",
+      "unit_price": 2.0,
+      "quantity": 2,
+      "low_stock_threshold": 3,
+      "active": true
+    },
+    {
+      "sku": "FOLDER-001",
+      "name": "Folder",
+      "category": "Stationery",
+      "unit_price": 1.0,
+      "quantity": 5,
+      "low_stock_threshold": 2,
+      "active": true
+    }
+  ],
+  "transactions": [
+    {
+      "id": "T0001",
+      "type": "restock",
+      "sku": "PEN-001",
+      "product_name": "Blue Pen",
+      "category": "Stationery",
+      "quantity": 5,
+      "unit_price": 1.5,
+      "subtotal": 7.5,
+      "timestamp": "2026-01-15T09:00:00"
+    },
+    {
+      "id": "T0002",
+      "type": "sale",
+      "sku": "PEN-001",
+      "product_name": "Blue Pen",
+      "category": "Stationery",
+      "quantity": 4,
+      "unit_price": 1.5,
+      "subtotal": 6.0,
+      "timestamp": "2026-01-15T09:01:00"
+    },
+    {
+      "id": "T0003",
+      "type": "sale",
+      "sku": "NOTE-001",
+      "product_name": "Notebook",
+      "category": "Stationery",
+      "quantity": 2,
+      "unit_price": 3.0,
+      "subtotal": 6.0,
+      "timestamp": "2026-01-15T09:02:00"
+    },
+    {
+      "id": "T0004",
+      "type": "sale",
+      "sku": "WATER-001",
+      "product_name": "Water Bottle",
+      "category": "Drinks",
+      "quantity": 4,
+      "unit_price": 1.25,
+      "subtotal": 5.0,
+      "timestamp": "2026-01-15T09:03:00"
+    },
+    {
+      "id": "T0005",
+      "type": "sale",
+      "sku": "BAR-001",
+      "product_name": "Granola Bar",
+      "category": "Snacks",
+      "quantity": 6,
+      "unit_price": 2.0,
+      "subtotal": 12.0,
+      "timestamp": "2026-01-15T09:04:00"
+    }
+  ]
+}
